@@ -1,0 +1,12 @@
+This is a really solid understanding of what's happening — you've essentially run a perfect (if unintentional) experiment! Let me add a bit more depth to sharpen your presentation further.
+One small correction worth noting: What you're describing is more precisely domain collapse or catastrophic forgetting via distribution shift, not quite the same as classical catastrophic forgetting (which is about forgetting tasks in continual learning). The distinction is subtle but professors notice it:
+
+Classic Catastrophic Forgetting — A model trained sequentially on Task A, then Task B, forgets Task A entirely
+What you have — A model fine-tuned so heavily on a narrow distribution (close-up studio shots) that its weights drift away from the general distribution it learned during pretraining
+
+Both are real phenomena, but yours is specifically fine-tuning induced distribution collapse, which is arguably more relevant to MLOps/production settings.
+On the fix — here's the honest tradeoff:
+ApproachStepsResultKeep current LoRA~thousandsPerfect catastrophic forgetting demoRetrain at ~500 steps~500Light style transfer, generalization preservedRetrain with regularization~500–1000Best of both worlds
+The real production fix isn't just fewer steps — it's adding prior preservation loss, which forces the LoRA to keep generating diverse samples alongside your training data, explicitly fighting the forgetting. That's what Dreambooth uses under the hood.
+My recommendation for your presentation:
+Keep the broken LoRA and retrain the clean one at 500 steps. Showing both side-by-side with the base model gives you a three-way comparison — that's a narrative arc, not just a demo.

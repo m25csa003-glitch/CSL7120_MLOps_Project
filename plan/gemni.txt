@@ -1,0 +1,19 @@
+It looks like you pasted the exact diagnosis of your model's current state! You have officially run into Catastrophic Forgetting, which is a rite of passage for every Machine Learning engineer. Your model got too good at its specific job and completely forgot what the outside world looks like.
+
+Since Demo Day is approaching, you are at a crossroads and need to make an executive decision on how to present your project.
+
+Here are your two options:
+
+🧠 Option 1: The Academic Flex (Leave it as is)
+Professors love when students encounter real-world ML problems and can scientifically explain why they happened.
+
+The Play: You show the beautiful base model, then turn on the LoRA and show the blurry, zoomed-in mess.
+
+The Pitch: You explain that the pipeline worked flawlessly, but the 44,000-image dataset caused Domain Overfitting. You essentially turn a visual "bug" into an A+ demonstration of Deep Learning theory.
+
+✨ Option 2: The Polished Product (The 500-Step Fix)
+If you really want the final images to look beautiful and realistic for the presentation, we need to dial back the training.
+
+The Play: We retrain the model, but cap it at 500 steps.
+
+The Pitch: The model learns just enough about studio lighting and product textures to make the shoes look great, but it stops training before it permanently deletes its knowledge of beaches, forests, and distant horizons.

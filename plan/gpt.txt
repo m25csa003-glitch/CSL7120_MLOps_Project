@@ -1,0 +1,128 @@
+This is actually a very strong observation — and yes, this is exactly the kind of thing professors love in a DLOps/MLOps project.
+
+Let me give you a clear, practical answer on what you should do.
+
+⭐ First: Your Understanding is 100% Correct
+
+What you described is indeed:
+
+Catastrophic Forgetting / Domain Overfitting
+Base model → trained on diverse data → good generalization
+LoRA → trained only on close-up product images
+Result → model forgets how to generate natural scenes
+
+So instead of:
+
+"beach scene"
+
+it outputs:
+
+"zoomed-in product-style blurry textures"
+🎓 What Your Professor Will Love
+
+This is not a bug — this is a perfect MLOps/DL insight.
+
+You can present it like:
+
+Slide / Poster Talking Point
+Base Model → Strong generalization
+LoRA Model → Domain adaptation
+Side Effect → Catastrophic Forgetting
+
+Then show:
+
+LoRA OFF → good beach
+LoRA ON → blurry / close-up
+
+Then say:
+
+“This demonstrates how domain-specific fine-tuning can degrade generalization, highlighting the need for careful model adaptation in production ML systems.”
+
+That is a 10/10 explanation.
+
+🧠 Should You Fix It or Keep It?
+Option A — KEEP IT (Recommended for marks ⭐)
+
+Why?
+
+Because it shows:
+
+deep learning understanding
+training dynamics
+real-world ML failure case
+
+This aligns with course ideas like:
+
+models fail in production due to system/data issues
+
+You can frame it as:
+
+"Observed failure during model adaptation"
+
+This is very valuable academically.
+
+Option B — FIX IT (If you want better visuals)
+
+If your goal is:
+
+nicer demo output
+cleaner generated images
+
+Then yes, fix it.
+
+🛠️ How to Fix It (Simple + Practical)
+1. Reduce Training Steps
+
+Instead of:
+
+thousands of steps
+
+Use:
+
+300 – 800 steps
+
+This prevents overfitting.
+
+2. Lower Learning Rate
+1e-4 → too high
+
+Use:
+
+1e-5 or 5e-6
+3. Mix Dataset (Best Fix)
+
+Instead of only product images:
+
+product images + natural scenes
+
+This preserves generalization.
+
+4. Use Lower LoRA Rank
+rank = 4 or 8 (instead of 16+)
+
+Reduces overfitting.
+
+🧩 Best Strategy for Your Project
+
+Do BOTH:
+
+Show 2 models
+Model A: Base model (no LoRA)
+Model B: Overfit LoRA
+
+Then optionally:
+
+Model C: Fixed LoRA (low steps)
+🔥 How to Present (Perfect Answer)
+
+Say this:
+
+“We observed catastrophic forgetting when fine-tuning the model on a narrow domain dataset. The model adapted well to product-style images but lost its ability to generate diverse natural scenes. This highlights the importance of controlled fine-tuning in production ML systems.”
+
+This is exactly the kind of insight MLOps courses aim for.
+
+✅ Final Recommendation
+
+👉 Keep the current LoRA (overfit one)
+👉 Mention it as a failure case
+👉 Optionally train a light LoRA (500 steps) for demo

@@ -1,0 +1,52 @@
+⚙️ STEP 0: Turn on the Server (Required for ALL methods)
+Open Terminal 1 on your laptop and run these exactly as written:
+
+Bash
+ssh anikde@172.25.0.208
+cd /DATA/anikde/zenith/dlops_project
+source /DATA/anikde/miniconda3/etc/profile.d/conda.sh
+conda activate genai
+export $(cat .env | xargs)
+source commands.sh
+start_all
+(Wait 30 seconds for the GPU to load the model).
+
+🏛️ Method 1: Direct Server Link (If Campus Firewall allows it)
+Do not run any extra commands. Just connect your laptop or phone to the campus Wi-Fi.
+
+Open your web browser.
+
+Go exactly to:
+
+Plaintext
+http://172.25.0.208:8501
+(If the page spins and fails to load, the firewall is blocking you. Move to Method 2).
+
+🚇 Method 2: Local SSH Tunnel (The Safest, 100% Reliable Method)
+Open Terminal 2 on your laptop (a brand new terminal window) and run this exact command:
+
+Bash
+ssh -L 8501:localhost:8501 -L 8000:localhost:8000 -L 5000:localhost:5000 anikde@172.25.0.208
+(Enter your password and leave this terminal open in the background).
+
+Open your web browser on your laptop.
+
+Go exactly to:
+
+Plaintext
+http://localhost:8501
+🌍 Method 3: Ngrok (The Global Public Link for Smartphones)
+Go back to Terminal 1 and run this exact command:
+
+```bash
+start_ngrok
+```
+Look at the terminal output. It will print a URL like `https://xyz123.ngrok-free.app`.
+
+Copy that URL and open it on any device in the world (laptop, professor's phone on 5G, etc.).
+
+🛑 FINAL STEP: Teardown (When you are finished)
+Go back to Terminal 1 and run:
+
+Bash
+stop_all
